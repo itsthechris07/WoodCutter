@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.christian34.woodcutter"
-version = "3.4.0"
+version = "3.4.1"
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -21,13 +21,13 @@ repositories {
 }
 
 // what only Paper and Folia have (components, region schedulers), compiled against their api and loaded only there
-val paper: SourceSet by sourceSets.creating {
+val paper: SourceSet = sourceSets.create("paper") {
     compileClasspath += sourceSets.main.get().output
 }
 
 // Adventure for the texts: Spigot has none, so it is put into the jar as it is (not relocated) - Paper loads its own
 // classes first, so the plugin and the server share them there
-val adventure: Configuration by configurations.creating
+val adventure: Configuration = configurations.create("adventure")
 configurations.compileOnly { extendsFrom(adventure) }
 
 dependencies {
@@ -43,7 +43,8 @@ dependencies {
     compileOnly("org.jetbrains:annotations:26.1.0")
 
     // optional plugins (softdepend), their classes are only used if they are installed
-    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.9")
+    // 7.0.17 is the last version that runs on Java 21, newer ones need Java 25
+    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.17")
     compileOnly("me.clip:placeholderapi:2.12.3")
 
     implementation("org.bstats:bstats-bukkit:3.2.1")
@@ -67,7 +68,8 @@ sourceSets.test {
 // the oldest supported one (1.21.x) and the newest one, so the plugin keeps working on all of them
 val versionTests = mapOf(
     "test121" to listOf("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT", "org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3"),
-    "test263" to listOf("io.papermc.paper:paper-api:26.3.build.251-stable", "org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.120.0"),
+    // newer builds of Paper 26.3 have registries (world_clock) that MockBukkit 4.130.1 doesn't know yet
+    "test263" to listOf("io.papermc.paper:paper-api:26.3.build.252-stable", "org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.130.1"),
 )
 versionTests.forEach { (name, libraries) ->
     sourceSets.create(name) {

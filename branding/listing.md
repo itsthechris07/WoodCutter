@@ -42,6 +42,12 @@ The documentation belongs on every plugin page, not only in the description:
 - **SpigotMC:** Edit resource → *Additional Information URL* and the tab *Documentation*: https://itsthechris07.github.io/WoodCutter/, and the line
   above in the description
 
+## Changelog 3.4.1
+
+> - New languages: Bulgarian (bg), Romanian (ro) and Catalan (ca), 13 in all.
+> - The documentation is online: https://itsthechris07.github.io/WoodCutter/ (also linked in the plugin.yml).
+> - Tested on Paper 1.21.11, 26.2 and 26.3; a drop-in update for 3.4.0.
+
 ## Changelog 3.4.0
 
 > - New menu page *Animation*: mode, speed, physics, direction, knockback, damage and more – without editing the

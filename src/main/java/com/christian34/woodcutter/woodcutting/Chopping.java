@@ -89,8 +89,8 @@ public final class Chopping implements Listener {
         stop(player);
         // the log the player breaks belongs to the tree as well
         int others = new Cutter(instance, player, block, maxBlocks).count();
-        int logs = others == 0 ? 0 : others + 1;
-        if (logs == 0) return;
+        if (others == 0) return;
+        int logs = others + 1;
         double factor = factor(logs, slowdown, config.getDouble(ConfigData.Keys.CHOPPING_MAX_FACTOR));
         Attribute attribute = breakSpeed();
         AttributeInstance speed = attribute == null ? null : player.getAttribute(attribute);
@@ -111,7 +111,7 @@ public final class Chopping implements Listener {
         if (sessions.get(player.getUniqueId()) != session) return;
         Block target = player.getTargetBlockExact(6);
         session.away = session.block.equals(target) ? 0 : session.away + 1;
-        if (session.away > AWAY_TICKS || !TreeBlocks.isLog(session.block.getType()) && session.block.getType() != org.bukkit.Material.MUSHROOM_STEM) {
+        if (session.away > AWAY_TICKS || !Cutter.isTrunk(session.block.getType(), instance.getConfigData())) {
             stop(player);
             return;
         }

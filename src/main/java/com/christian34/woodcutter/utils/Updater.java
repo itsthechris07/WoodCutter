@@ -31,6 +31,10 @@ public class Updater implements Listener {
      * servers often run for weeks, so the releases are checked again and again
      */
     private static final long PERIOD_MINUTES = 12 * 60;
+    /**
+     * one client for all checks, it keeps its threads and connections
+     */
+    private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
     private final WoodCutter instance;
     private volatile boolean available;
     /**
@@ -79,10 +83,9 @@ public class Updater implements Listener {
 
     public void check() {
         if (WoodCutter.isOffline()) return;
-        HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
         HttpRequest request = HttpRequest.newBuilder(VERSION_URI).timeout(Duration.ofSeconds(10))
                 .header("Accept", "application/vnd.github+json").GET().build();
-        client.sendAsync(request, HttpResponse.BodyHandlers.ofString()).whenComplete((response, error) -> {
+        CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString()).whenComplete((response, error) -> {
             // 404 = no release published yet
             if (error == null && response.statusCode() == 404) return;
             String latest = error == null && response.statusCode() == 200 ? tagName(response.body()) : null;
