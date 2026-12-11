@@ -37,14 +37,8 @@ public final class PlantedSaplings {
     static void mark(Block block) {
         PersistentDataContainer data = block.getChunk().getPersistentDataContainer();
         int[] saved = positions(data);
-        int index = Arrays.binarySearch(saved, PlacedLogs.pack(block));
-        if (index >= 0) return;
-        int insert = -index - 1;
-        int[] positions = new int[saved.length + 1];
-        System.arraycopy(saved, 0, positions, 0, insert);
-        positions[insert] = PlacedLogs.pack(block);
-        System.arraycopy(saved, insert, positions, insert + 1, saved.length - insert);
-        data.set(key(), PersistentDataType.INTEGER_ARRAY, positions);
+        int[] positions = PlacedLogs.insert(saved, PlacedLogs.pack(block));
+        if (positions != saved) data.set(key(), PersistentDataType.INTEGER_ARRAY, positions);
     }
 
     /**
@@ -53,11 +47,8 @@ public final class PlantedSaplings {
     public static void unmark(Block block) {
         PersistentDataContainer data = block.getChunk().getPersistentDataContainer();
         int[] saved = positions(data);
-        int index = Arrays.binarySearch(saved, PlacedLogs.pack(block));
-        if (index < 0) return;
-        int[] positions = new int[saved.length - 1];
-        System.arraycopy(saved, 0, positions, 0, index);
-        System.arraycopy(saved, index + 1, positions, index, saved.length - index - 1);
+        int[] positions = PlacedLogs.remove(saved, PlacedLogs.pack(block));
+        if (positions == saved) return;
         if (positions.length == 0) data.remove(key());
         else data.set(key(), PersistentDataType.INTEGER_ARRAY, positions);
     }

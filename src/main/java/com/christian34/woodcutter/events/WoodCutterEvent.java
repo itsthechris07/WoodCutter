@@ -18,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
  * @author Christian34
  */
 public class WoodCutterEvent extends Event implements Cancellable {
-    private static final HandlerList handlers = new HandlerList();
+    private static final HandlerList HANDLERS = new HandlerList();
     private final BlockBreakEvent blockBreakEvent;
     private boolean cancelled = false;
 
@@ -27,12 +27,12 @@ public class WoodCutterEvent extends Event implements Cancellable {
     }
 
     public static HandlerList getHandlerList() {
-        return handlers;
+        return HANDLERS;
     }
 
     @Override
     public @NotNull HandlerList getHandlers() {
-        return handlers;
+        return HANDLERS;
     }
 
     public BlockBreakEvent getBlockBreakEvent() {

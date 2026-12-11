@@ -83,8 +83,10 @@ public class Updater implements Listener {
 
     public void check() {
         if (WoodCutter.isOffline()) return;
+        // GitHub asks clients to name themselves in the User-Agent
         HttpRequest request = HttpRequest.newBuilder(VERSION_URI).timeout(Duration.ofSeconds(10))
-                .header("Accept", "application/vnd.github+json").GET().build();
+                .header("Accept", "application/vnd.github+json")
+                .header("User-Agent", "WoodCutter/" + instance.getDescription().getVersion()).GET().build();
         CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString()).whenComplete((response, error) -> {
             // 404 = no release published yet
             if (error == null && response.statusCode() == 404) return;

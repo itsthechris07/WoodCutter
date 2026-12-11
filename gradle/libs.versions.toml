@@ -1,0 +1,44 @@
+# all versions in one place - the build script says why some of them are old on purpose
+[versions]
+# the plugin is compiled against the oldest supported version (1.21)
+spigot = "1.21-R0.1-SNAPSHOT"
+paper = "1.21-R0.1-SNAPSHOT"
+# the version of Paper 1.21
+adventure = "4.17.0"
+annotations = "26.1.0"
+# 7.0.17 is the last version that runs on Java 21, newer ones need Java 25
+worldguard = "7.0.17"
+placeholderapi = "2.12.3"
+bstats = "3.2.1"
+junit = "6.1.3"
+# the Paper api and MockBukkit of the Minecraft versions the tests run on
+paper-test = "26.2.build.135-stable"
+mockbukkit = "4.117.0"
+paper-test121 = "1.21.11-R0.1-SNAPSHOT"
+mockbukkit121 = "4.116.3"
+paper-test263 = "26.3.build.273-stable"
+mockbukkit263 = "4.134.1"
+shadow = "9.6.1"
+
+[libraries]
+spigot-api = { module = "org.spigotmc:spigot-api", version.ref = "spigot" }
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+adventure-minimessage = { module = "net.kyori:adventure-text-minimessage", version.ref = "adventure" }
+adventure-legacy = { module = "net.kyori:adventure-text-serializer-legacy", version.ref = "adventure" }
+adventure-plain = { module = "net.kyori:adventure-text-serializer-plain", version.ref = "adventure" }
+annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+worldguard = { module = "com.sk89q.worldguard:worldguard-bukkit", version.ref = "worldguard" }
+placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi" }
+bstats = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+paper-test = { module = "io.papermc.paper:paper-api", version.ref = "paper-test" }
+mockbukkit = { module = "org.mockbukkit.mockbukkit:mockbukkit-v26.2", version.ref = "mockbukkit" }
+paper-test121 = { module = "io.papermc.paper:paper-api", version.ref = "paper-test121" }
+mockbukkit121 = { module = "org.mockbukkit.mockbukkit:mockbukkit-v1.21", version.ref = "mockbukkit121" }
+paper-test263 = { module = "io.papermc.paper:paper-api", version.ref = "paper-test263" }
+mockbukkit263 = { module = "org.mockbukkit.mockbukkit:mockbukkit-v26.3", version.ref = "mockbukkit263" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

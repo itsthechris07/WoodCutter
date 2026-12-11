@@ -90,14 +90,8 @@ public final class PlacedLogs {
         PersistentDataContainer data = block.getChunk().getPersistentDataContainer();
         int[] saved = positions(data);
         if (saved == null) saved = new int[0];
-        int index = Arrays.binarySearch(saved, pack(block));
-        if (index >= 0) return;
-        int insert = -index - 1;
-        int[] positions = new int[saved.length + 1];
-        System.arraycopy(saved, 0, positions, 0, insert);
-        positions[insert] = pack(block);
-        System.arraycopy(saved, insert, positions, insert + 1, saved.length - insert);
-        save(data, positions);
+        int[] positions = insert(saved, pack(block));
+        if (positions != saved) save(data, positions);
     }
 
     /**
@@ -107,12 +101,36 @@ public final class PlacedLogs {
         PersistentDataContainer data = block.getChunk().getPersistentDataContainer();
         int[] saved = positions(data);
         if (saved == null) return;
-        int index = Arrays.binarySearch(saved, pack(block));
-        if (index < 0) return;
-        int[] positions = new int[saved.length - 1];
-        System.arraycopy(saved, 0, positions, 0, index);
-        System.arraycopy(saved, index + 1, positions, index, saved.length - index - 1);
-        save(data, positions);
+        int[] positions = remove(saved, pack(block));
+        if (positions != saved) save(data, positions);
+    }
+
+    /**
+     * @param sorted positions in ascending order
+     * @return the positions with the position in its place, the same array if it is in there already
+     */
+    static int[] insert(int[] sorted, int position) {
+        int index = Arrays.binarySearch(sorted, position);
+        if (index >= 0) return sorted;
+        int insert = -index - 1;
+        int[] positions = new int[sorted.length + 1];
+        System.arraycopy(sorted, 0, positions, 0, insert);
+        positions[insert] = position;
+        System.arraycopy(sorted, insert, positions, insert + 1, sorted.length - insert);
+        return positions;
+    }
+
+    /**
+     * @param sorted positions in ascending order
+     * @return the positions without the position, the same array if it is not in there
+     */
+    static int[] remove(int[] sorted, int position) {
+        int index = Arrays.binarySearch(sorted, position);
+        if (index < 0) return sorted;
+        int[] positions = new int[sorted.length - 1];
+        System.arraycopy(sorted, 0, positions, 0, index);
+        System.arraycopy(sorted, index + 1, positions, index, sorted.length - index - 1);
+        return positions;
     }
 
 }
